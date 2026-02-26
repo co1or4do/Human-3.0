@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Human 3.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Auth overlay — shown when logged out -->
+  <div id="screen-auth" class="screen-overlay" style="display:none"></div>
+
+  <!-- Onboarding overlay — shown after auth, before assessment parsed -->
+  <div id="screen-onboarding" class="screen-overlay" style="display:none"></div>
+
+  <!-- Loading overlay — shown while data loads -->
+  <div id="loading-overlay" class="loading-overlay" style="display:flex">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <div id="app">
+
+    <!-- Nudge Banner -->
+    <div id="nudge-banner" class="nudge-banner nudge-ok" style="display:none">
+      <span id="nudge-icon" class="nudge-icon">◉</span>
+      <span id="nudge-text" class="nudge-text">Cargando...</span>
+      <button id="nudge-dismiss" aria-label="Cerrar">×</button>
+    </div>
+
+    <!-- Main Content -->
+    <main id="content" style="display:none">
+
+      <!-- TAB HOY -->
+      <section id="tab-hoy" class="tab-section active">
+        <header class="tab-header">
+          <div>
+            <p class="tab-eyebrow">HUMAN 3.0</p>
+            <h1 class="tab-title">HOY</h1>
+          </div>
+          <div id="date-display" class="date-display"></div>
+        </header>
+        <div id="hoy-content"></div>
+      </section>
+
+      <!-- TAB CUADRANTES -->
+      <section id="tab-cuadrantes" class="tab-section">
+        <header class="tab-header">
+          <div>
+            <p class="tab-eyebrow">ESTADO ACTUAL</p>
+            <h1 class="tab-title">CUADRANTES</h1>
+          </div>
+        </header>
+        <div id="cuadrantes-content"></div>
+      </section>
+
+      <!-- TAB DESAFÍOS -->
+      <section id="tab-desafios" class="tab-section">
+        <header class="tab-header">
+          <div>
+            <p class="tab-eyebrow">TRANSFORMACIÓN</p>
+            <h1 class="tab-title">DESAFÍOS</h1>
+          </div>
+        </header>
+        <div id="desafios-content"></div>
+      </section>
+
+      <!-- TAB HISTORIAL -->
+      <section id="tab-historial" class="tab-section">
+        <header class="tab-header">
+          <div>
+            <p class="tab-eyebrow">REGISTRO</p>
+            <h1 class="tab-title">HISTORIAL</h1>
+          </div>
+        </header>
+        <div id="historial-content"></div>
+      </section>
+
+    </main>
+
+    <!-- Status Bar -->
+    <div id="status-bar" class="status-bar" style="display:none">
+      <div class="stat">
+        <span class="stat-val" id="stat-streak">0</span>
+        <span class="stat-lbl">streak</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-val" id="stat-blocks">0/3</span>
+        <span class="stat-lbl">bloques</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-val" id="stat-contacts">0/5</span>
+        <span class="stat-lbl">contactos</span>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav id="bottom-nav" style="display:none">
+      <button class="nav-btn active" data-tab="hoy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>HOY</span>
+      </button>
+      <button class="nav-btn" data-tab="cuadrantes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+          <rect x="13" y="3" width="8" height="8" rx="1.5"/>
+          <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+          <rect x="13" y="13" width="8" height="8" rx="1.5"/>
+        </svg>
+        <span>CUADRANTES</span>
+      </button>
+      <button class="nav-btn" data-tab="desafios">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 11 12 14 22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <span>DESAFÍOS</span>
+      </button>
+      <button class="nav-btn" data-tab="historial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="9" y1="21" x2="9" y2="9"/>
+        </svg>
+        <span>HISTORIAL</span>
+      </button>
+      <button class="nav-btn nav-btn-logout" id="btn-logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>SALIR</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Scripts: Supabase CDN → config → auth → app -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
